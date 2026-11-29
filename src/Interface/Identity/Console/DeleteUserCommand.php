@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Interface\Identity\Console;
 
 use Application\Identity\Actions\PerformUserDeletionAction;
-use Domain\Identity\Queries\FindUserByEmailQuery;
+use Application\Identity\Queries\FindUserByEmailQuery;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;

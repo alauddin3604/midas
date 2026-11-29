@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Domain\Identity\Queries;
+namespace Application\Identity\Queries;
 
 use Domain\Identity\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
