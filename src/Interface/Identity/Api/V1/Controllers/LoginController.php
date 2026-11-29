@@ -6,20 +6,18 @@ namespace Interface\Identity\Api\V1\Controllers;
 
 use Application\Identity\Actions\AuthenticateUserAction;
 use Application\Identity\Exceptions\InvalidCredentials;
-use Illuminate\Auth\AuthManager;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Contracts\Events\Dispatcher;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Interface\Identity\Api\V1\Requests\LoginRequest;
+use Interface\Shared\Api\Controllers\Controller;
 use Symfony\Component\HttpFoundation\Response;
 
-final class LoginController
+final class LoginController extends Controller
 {
     public function __invoke(
         LoginRequest $request,
-        AuthManager $auth,
         Dispatcher $events,
         AuthenticateUserAction $action,
     ): Response {
@@ -30,17 +28,17 @@ final class LoginController
         }
 
         if ($request->hasSession()) {
-            $auth->guard('web')->login($user);
+            $this->auth->guard('web')->login($user);
             $request->session()->regenerate();
 
-            return new Response(status: Response::HTTP_NO_CONTENT);
+            return $this->response->noContent();
         }
 
         $token = $user->createToken(Str::limit($request->userAgent() ?? $user->email, 255, ''));
 
         $events->dispatch(new Login('sanctum', $user, false));
 
-        return new JsonResponse([
+        return $this->response->json([
             'data' => [
                 'token' => $token->plainTextToken,
             ],

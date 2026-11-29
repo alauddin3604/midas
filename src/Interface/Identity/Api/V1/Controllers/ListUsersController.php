@@ -8,9 +8,10 @@ use Domain\Identity\Models\User;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Interface\Identity\Api\V1\Requests\ListUsersRequest;
 use Interface\Identity\Api\V1\Resources\UserResource;
+use Interface\Shared\Api\Controllers\Controller;
 use Symfony\Component\HttpFoundation\Response;
 
-final class ListUsersController
+final class ListUsersController extends Controller
 {
     #[Authorize('viewAny', User::class)]
     public function __invoke(ListUsersRequest $request): Response

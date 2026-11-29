@@ -8,19 +8,18 @@ use Application\Identity\Actions\DeleteAccessTokenAction;
 use Domain\Identity\Models\User;
 use Illuminate\Auth\AuthManager;
 use Illuminate\Container\Attributes\CurrentUser;
-use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Http\Request;
+use Interface\Shared\Api\Controllers\Controller;
 use Laravel\Sanctum\PersonalAccessToken;
 use Symfony\Component\HttpFoundation\Response;
 
-final class LogoutController
+final class LogoutController extends Controller
 {
     public function __invoke(
         #[CurrentUser]
         User $user,
         Request $request,
         AuthManager $auth,
-        ResponseFactory $response,
         DeleteAccessTokenAction $action,
     ): Response {
         $token = $user->currentAccessToken();
@@ -28,7 +27,7 @@ final class LogoutController
         if ($token instanceof PersonalAccessToken) {
             $action->execute($token);
 
-            return $response->noContent();
+            return $this->response->noContent();
         }
 
         $auth->guard('web')->logout();
@@ -38,6 +37,6 @@ final class LogoutController
             $request->session()->regenerateToken();
         }
 
-        return $response->noContent();
+        return $this->response->noContent();
     }
 }
