@@ -13,7 +13,8 @@
         "cknow/laravel-money": "^8.5",
         "laravel/framework": "^13.17",
         "laravel/sanctum": "^4.0",
-        "laravel/tinker": "^3.0"
+        "laravel/tinker": "^3.0",
+        "rappasoft/laravel-authentication-log": "^6.1"
     },
     "require-dev": {
         "driftingly/rector-laravel": "^2.6",

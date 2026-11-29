@@ -3,13 +3,16 @@
 declare(strict_types=1);
 
 use Domain\Identity\Models\User;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Support\Facades\Event;
 
 use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\postJson;
 use function Pest\Laravel\travel;
+use function Pest\Laravel\withHeaders;
 use function Pest\Laravel\withToken;
 
-it('logs a user in with valid credentials', function () {
+it('logs an app user in with valid credentials', function () {
     $user = User::factory()->create(['email' => 'jane@example.com']);
 
     $response = postJson(route('v1.login'), ['email' => 'jane@example.com', 'password' => 'password'])
@@ -21,6 +24,23 @@ it('logs a user in with valid credentials', function () {
     withToken($response->json('data.token'))
         ->postJson(route('v1.logout'))
         ->assertNoContent();
+});
+
+it('logs a web user in with valid credentials', function () {
+    Event::fake(Login::class);
+
+    $user = User::factory()->createOne(['email' => 'jane@example.com']);
+
+    withHeaders(['Origin' => config()->string('app.url')])
+        ->postJson(route('v1.login'), ['email' => 'jane@example.com', 'password' => 'password'])
+        ->assertNoContent();
+
+    expect($user->tokens)->toHaveCount(0);
+
+    Event::assertDispatched(Login::class, [
+        'guard' => 'web',
+        'user' => $user,
+    ]);
 });
 
 it('rejects a wrong password', function () {

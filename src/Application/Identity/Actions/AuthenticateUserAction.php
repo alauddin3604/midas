@@ -9,6 +9,7 @@ use Application\Identity\Payloads\AuthenticateUserPayload;
 use Domain\Identity\Events\UserAuthenticated;
 use Domain\Identity\Events\UserAuthenticationFailed;
 use Domain\Identity\Models\User;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Contracts\Hashing\Hasher;
 
@@ -33,6 +34,7 @@ final readonly class AuthenticateUserAction
         }
 
         $this->dispatcher->dispatch(new UserAuthenticated($user->id));
+        $this->dispatcher->dispatch(new Login('sanctum', $user, false));
 
         return $user;
     }

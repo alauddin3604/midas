@@ -5,7 +5,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\App;
 use Laravel\Sanctum\Contracts\HasAbilities;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseCount;
+use function Pest\Laravel\assertGuest;
 use function Pest\Laravel\postJson;
 use function Pest\Laravel\withToken;
 
@@ -37,4 +39,19 @@ it('returns 401 when no token is provided', function () {
     postJson(route('v1.logout'))
         ->assertUnauthorized()
         ->assertExactJson(['message' => 'Unauthenticated.']);
+});
+
+it('logs out a web user', function (): void {
+    $user = User::factory()->createOne();
+
+    expect($user->tokens)->toBeEmpty('No token created');
+
+    actingAs($user, 'web')
+        ->withSession(['marker' => 'before-logout'])
+        ->withHeaders(['Origin' => config()->string('app.url')])
+        ->postJson(route('v1.logout'))
+        ->assertNoContent()
+        ->assertSessionMissing('marker');
+
+    assertGuest('web');
 });
