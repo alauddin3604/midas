@@ -18,7 +18,7 @@
     <source>
         <include>
             <directory>app</directory>
-            <directory>routes</directory>
+            <directory>src</directory>
         </include>
     </source>
     <php>
