@@ -43,3 +43,23 @@ it('can list users', function (): void {
         ],
     ]);
 });
+
+it('can list users with pagination', function (): void {
+    $user = User::factory()->create([
+        'role' => Role::Admin,
+    ]);
+    
+    User::factory()->count(10)->createMany();
+
+    Sanctum::actingAs($user);
+
+    $response = getJson(route('v1.users.index', [
+        'per_page' => 3,
+        'page' => 2,
+    ]));
+    $response->assertOk();
+    $response->assertJsonCount(3, 'data');
+    $response->assertJsonPath('meta.current_page', 2);
+    $response->assertJsonPath('meta.per_page', 3);
+    $response->assertJsonPath('meta.total', 11);
+});
