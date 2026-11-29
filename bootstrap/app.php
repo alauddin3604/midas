@@ -32,6 +32,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
         DeleteUserCommand::class,
     ])
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->statefulApi();
         $middleware->redirectGuestsTo(fn (): null => null);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -86,6 +87,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
                 'Content-Type' => 'application/problem+json',
             ]);
         });
-    })->create();
+    })
+    ->create();
 
-return $app->useAppPath(__DIR__.'../src/Application');
+return $app->useAppPath(__DIR__.'/../src/Application');
