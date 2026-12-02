@@ -3,9 +3,9 @@
 namespace Database\Seeders;
 
 use Domain\Identity\Enums\Role;
-use Modules\Identity\Domain\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Modules\Identity\Domain\Models\User;
 
 class DatabaseSeeder extends Seeder
 {

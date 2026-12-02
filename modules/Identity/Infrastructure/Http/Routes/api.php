@@ -8,9 +8,9 @@ use LaravelJsonApi\Laravel\Routing\ResourceRegistrar;
 use Modules\Identity\Infrastructure\Http\Controllers\CreateUserController;
 use Modules\Identity\Infrastructure\Http\Controllers\DeleteUserController;
 use Modules\Identity\Infrastructure\Http\Controllers\ListUsersController;
-use Modules\Identity\Infrastructure\Http\Controllers\SessionController;
 use Modules\Identity\Infrastructure\Http\Controllers\LogoutController;
 use Modules\Identity\Infrastructure\Http\Controllers\RegisterUserController;
+use Modules\Identity\Infrastructure\Http\Controllers\SessionController;
 use Modules\Identity\Infrastructure\Http\Controllers\UpdatePasswordController;
 use Modules\Identity\Infrastructure\Http\Controllers\UpdateUserController;
 

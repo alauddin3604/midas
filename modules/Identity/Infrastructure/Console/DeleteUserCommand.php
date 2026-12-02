@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Identity\Infrastructure\Console;
 
-use Modules\Identity\Application\Actions\DeleteUser\PerformUserDeletionAction;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Validation\Factory;
+use Modules\Identity\Application\Actions\DeleteUser\PerformUserDeletionAction;
 use Modules\Identity\Application\Queries\FindUserByEmailQuery;
 
 use function is_string;

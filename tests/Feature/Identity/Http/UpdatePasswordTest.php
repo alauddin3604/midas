@@ -20,10 +20,10 @@ it('rejects invalid passwords', function (mixed $password, mixed $confirmation, 
             'new_password' => $password,
             'new_password_confirmation' => $confirmation,
         ])
-            ->assertUnprocessable()
-            ->assertInvalid([
-                'new_password' => [$error],
-            ]);
+        ->assertUnprocessable()
+        ->assertInvalid([
+            'new_password' => [$error],
+        ]);
 })->with([
     'empty' => ['', '', 'The new password field is required.'],
     'array' => [['NewPassword123!'], 'NewPassword123!', 'The new password field must be a string.'],

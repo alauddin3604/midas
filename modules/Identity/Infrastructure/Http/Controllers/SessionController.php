@@ -7,13 +7,13 @@ namespace Modules\Identity\Infrastructure\Http\Controllers;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
-use Modules\Shared\Infrastructure\Http\Controllers\Controller;
 use LaravelJsonApi\Core\Responses\DataResponse;
 use Modules\Identity\Application\Actions\AuthenticateUser\AuthenticateUserAction;
 use Modules\Identity\Domain\Exceptions\InvalidCredentials;
 use Modules\Identity\Domain\Models\User;
 use Modules\Identity\Infrastructure\Http\Requests\AuthenticateUserRequest;
 use Modules\Identity\Infrastructure\JsonApi\Sessions\AuthSession;
+use Modules\Shared\Infrastructure\Http\Controllers\Controller;
 use Symfony\Component\HttpFoundation\Response;
 
 final class SessionController extends Controller

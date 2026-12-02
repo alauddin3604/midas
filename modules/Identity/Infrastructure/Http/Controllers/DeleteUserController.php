@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Identity\Infrastructure\Http\Controllers;
 
+use Illuminate\Container\Attributes\CurrentUser;
 use Modules\Identity\Application\Actions\DeleteUser\DeleteUserAction;
 use Modules\Identity\Domain\Models\User;
-use Illuminate\Container\Attributes\CurrentUser;
 use Modules\Shared\Infrastructure\Http\Controllers\Controller;
 use Symfony\Component\HttpFoundation\Response;
 

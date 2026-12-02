@@ -29,6 +29,6 @@ return [
     | class name of the server class.
     */
     'servers' => [
-       'v1' => Server::class,
+        'v1' => Server::class,
     ],
 ];

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\Identity\Domain\Models\User;
 use Laravel\Sanctum\Sanctum;
 use Modules\Identity\Domain\Enums\Role;
+use Modules\Identity\Domain\Models\User;
 
 it('cannot list users if unauthenticated', function (): void {
     $response = $this->getJson(route('v1.identity.users.index'));
@@ -46,7 +46,7 @@ it('can list users with pagination', function (): void {
     $user = User::factory()->create([
         'role' => Role::Admin,
     ]);
-    
+
     User::factory()->count(10)->createMany();
 
     Sanctum::actingAs($user);

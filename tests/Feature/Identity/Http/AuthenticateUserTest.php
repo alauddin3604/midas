@@ -65,12 +65,12 @@ it('cannot authenticate user when invalid credentials', function (): void {
     $user = createUser();
 
     $data = [
-            'type' => 'sessions',
-            'attributes' => [
-                'email' => $user->email,
-                'password' => 'wrong-password',
-            ],
-        ];
+        'type' => 'sessions',
+        'attributes' => [
+            'email' => $user->email,
+            'password' => 'wrong-password',
+        ],
+    ];
 
     $this->jsonApi()
         ->expects('sessions')
@@ -98,12 +98,12 @@ it('can authenticate user', function (): void {
     $user = createUser();
 
     $data = [
-            'type' => 'sessions',
-            'attributes' => [
-                'email' => $user->email,
-                'password' => 'password',
-            ],
-        ];
+        'type' => 'sessions',
+        'attributes' => [
+            'email' => $user->email,
+            'password' => 'password',
+        ],
+    ];
 
     $this->jsonApi()
         ->expects('sessions')

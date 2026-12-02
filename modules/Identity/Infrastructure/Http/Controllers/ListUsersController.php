@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Identity\Infrastructure\Http\Controllers;
 
-use Modules\Identity\Domain\Models\User;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
+use Modules\Identity\Domain\Models\User;
 use Modules\Identity\Infrastructure\Http\Requests\ListUsersRequest;
 use Modules\Identity\Infrastructure\Http\Resources\UserResource;
 use Modules\Shared\Infrastructure\Http\Controllers\Controller;

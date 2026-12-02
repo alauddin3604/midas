@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Identity\Infrastructure\JsonApi\Sessions;
 
-use Illuminate\Http\Request;
 use LaravelJsonApi\Core\Resources\JsonApiResource;
 
 /**
