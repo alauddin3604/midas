@@ -1,7 +1,7 @@
 <?php
 
 use App\Providers\AppServiceProvider;
-use Infrastructure\Identity\Providers\IdentityServiceProvider;
+use Modules\Identity\Infrastructure\Providers\IdentityServiceProvider;
 
 return [
     AppServiceProvider::class,

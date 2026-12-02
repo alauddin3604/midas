@@ -11,6 +11,7 @@
     "require": {
         "php": "^8.4",
         "cknow/laravel-money": "^8.5",
+        "laravel-json-api/laravel": "^5.3",
         "laravel/framework": "^13.17",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
@@ -20,6 +21,7 @@
         "driftingly/rector-laravel": "^2.6",
         "fakerphp/faker": "^1.24",
         "larastan/larastan": "^3.9",
+        "laravel-json-api/testing": "^3.3",
         "laravel/boost": "^2.2",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",
@@ -33,10 +35,8 @@
     },
     "autoload": {
         "psr-4": {
-            "Application\\": "src/Application/",
-            "Domain\\": "src/Domain/",
-            "Infrastructure\\": "src/Infrastructure/",
-            "Interface\\": "src/Interface/",
+            "App\\": "app/",
+            "Modules\\": "modules/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
         }

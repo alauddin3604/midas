@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Domain\Identity\Enums\Role;
-use Domain\Identity\Models\User;
+use Modules\Identity\Domain\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 

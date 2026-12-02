@@ -9,15 +9,15 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
-use Interface\Identity\Api\Exceptions\IdentityExceptionMapper;
-use Interface\Identity\Console\DeleteUserCommand;
+use LaravelJsonApi\Core\Exceptions\JsonApiException;
+use LaravelJsonApi\Exceptions\ExceptionParser;
+use Modules\Identity\Infrastructure\Console\DeleteUserCommand;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-$app = Application::configure(basePath: dirname(__DIR__))
+return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        apiPrefix: '',
         health: '/up',
         then: function (): void {
             foreach (glob(base_path('src/Interface/*/Api/V1/routes.php')) ?: [] as $file) {
@@ -40,15 +40,10 @@ $app = Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->dontReport([
             DomainException::class,
+            JsonApiException::class,
         ]);
 
-        $mappers = [
-            IdentityExceptionMapper::class,
-        ];
-
-        foreach ($mappers as $mapper) {
-            (new $mapper)($exceptions);
-        }
+        $exceptions->render(ExceptionParser::renderer());
 
         $exceptions->render(function (ValidationException $e): JsonResponse {
             return new JsonResponse([
@@ -89,5 +84,3 @@ $app = Application::configure(basePath: dirname(__DIR__))
         });
     })
     ->create();
-
-return $app->useAppPath(__DIR__.'/../src/Application');

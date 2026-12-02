@@ -1,11 +1,11 @@
 <?php
 
-use Database\Factories\UserFactory;
-use Domain\Identity\Enums\Role;
-use Domain\Identity\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
 use Laravel\Sanctum\Sanctum;
+use Modules\Identity\Domain\Enums\Role;
+use Modules\Identity\Domain\Models\User;
+use Modules\Identity\Infrastructure\Database\Factories\UserFactory;
 use Tests\TestCase;
 
 /*
@@ -22,7 +22,7 @@ use Tests\TestCase;
 pest()
     ->extend(TestCase::class)
     ->use(RefreshDatabase::class)
-    ->in('Feature');
+    ->in(__DIR__.'/Feature');
 
 function createUser(array $attributes = []): User
 {
