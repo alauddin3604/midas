@@ -1,6 +1,8 @@
 <?php
 
-use App\JsonApi\V1\Server;
+declare(strict_types=1);
+
+use Modules\Shared\Infrastructure\JsonApi\V1\Server;
 
 return [
 
