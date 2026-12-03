@@ -25,6 +25,8 @@ class Server extends BaseServer
 
     /**
      * Get the server's list of schemas.
+     *
+     * @return list<class-string>
      */
     protected function allSchemas(): array
     {
