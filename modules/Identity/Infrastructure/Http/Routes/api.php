@@ -10,7 +10,6 @@ use Modules\Identity\Infrastructure\Http\Controllers\LogoutController;
 use Modules\Identity\Infrastructure\Http\Controllers\RegisterUserController;
 use Modules\Identity\Infrastructure\Http\Controllers\SessionController;
 use Modules\Identity\Infrastructure\Http\Controllers\UpdatePasswordController;
-use Modules\Identity\Infrastructure\Http\Controllers\UpdateUserController;
 use Modules\Identity\Infrastructure\Http\Controllers\UserController;
 
 JsonApiRoute::server('v1')
