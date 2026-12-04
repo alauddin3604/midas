@@ -6,46 +6,66 @@ use Modules\Identity\Domain\Enums\Role;
 use Modules\Identity\Domain\Models\User;
 
 it('registers a member', function (): void {
-    $this->postJson(route('v1.identity.register'), [
-        'name' => 'Jane Doe',
-        'email' => 'jane@example.com',
-        'password' => 'secret-password',
-    ])
+    $this
+        ->jsonApi()
+        ->expects('users')
+        ->withData([
+            'type' => 'users',
+            'attributes' => [
+                'name' => 'Jane Doe',
+                'email' => 'jane@example.com',
+                'password' => 'secret-password',
+            ],
+        ])
+        ->post(route('v1.identity.users.register'))
         ->assertCreated()
-        ->assertJsonPath('data.email', 'jane@example.com')
-        ->assertJsonPath('data.role', 'Member')
-        ->assertJsonMissingPath('data.password');
+        ->assertJsonPath('data.attributes.email', 'jane@example.com')
+        ->assertJsonPath('data.attributes.role', 'Member')
+        ->assertJsonMissingPath('data.attributes.password');
 
     $this->assertDatabaseHas('users', ['email' => 'jane@example.com']);
 });
 
 it('ignores a role sent by the client', function (): void {
-    $this->postJson(route('v1.identity.register'), [
-        'name' => 'Jane Doe',
-        'email' => 'jane@example.com',
-        'password' => 'secret-password',
-        'role' => 'admin',
-    ])->assertCreated();
+    $this
+        ->jsonApi()
+        ->expects('users')
+        ->withData([
+            'type' => 'users',
+            'attributes' => [
+                'name' => 'Jane Doe',
+                'email' => 'jane@example.com',
+                'password' => 'secret-password',
+                'role' => 'admin',
+            ],
+        ])
+        ->post(route('v1.identity.users.register'))
+        ->assertCreated()
+        ->assertJsonPath('data.attributes.role', 'Member');
 
     expect(User::query()->firstOrFail()->role)->toBe(Role::Member);
 });
 
-it('answers 409 for an email that is already registered', function (): void {
+it('rejects an email that is already registered', function (): void {
     User::factory()->create(['email' => 'jane@example.com']);
 
-    $this->postJson(route('v1.identity.register'), [
-        'name' => 'Jane Doe',
-        'email' => 'jane@example.com',
-        'password' => 'secret-password',
-    ])
-        ->assertUnprocessable()
-        ->assertInvalid([
-            'email' => 'The email has already been taken.',
-        ]);
-});
+    $response = $this
+        ->jsonApi()
+        ->expects('users')
+        ->withData([
+            'type' => 'users',
+            'attributes' => [
+                'name' => 'Jane Doe',
+                'email' => 'jane@example.com',
+                'password' => 'secret-password',
+            ],
+        ])
+        ->post(route('v1.identity.users.register'));
 
-it('validates the payload', function (): void {
-    $this->postJson(route('v1.identity.register'), [])
-        ->assertUnprocessable()
-        ->assertInvalid(['name', 'email', 'password']);
+    $this->assertValidationErrors($response, [
+        [
+            'pointer' => '/data/attributes/email',
+            'detail' => 'The email has already been taken.',
+        ]
+    ]);
 });

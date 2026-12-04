@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 use LaravelJsonApi\Laravel\Facades\JsonApiRoute;
+use LaravelJsonApi\Laravel\Routing\ActionRegistrar;
 use LaravelJsonApi\Laravel\Routing\ResourceRegistrar;
 use Modules\Identity\Infrastructure\Http\Controllers\LogoutController;
 use Modules\Identity\Infrastructure\Http\Controllers\RegisterUserController;
@@ -20,10 +21,22 @@ JsonApiRoute::server('v1')
             ->only('store');
     });
 
-Route::post('register', RegisterUserController::class)
-    ->middleware('throttle:5,1')
+Route::middleware([
+    'throttle:5,1',
+])
     ->withoutMiddleware('auth:sanctum')
-    ->name('register');
+    ->group(function (): void {
+        JsonApiRoute::server('v1')
+            ->name('')
+            ->resources(function (ResourceRegistrar $server): void {
+                $server
+                    ->resource('users', RegisterUserController::class)
+                    ->actions('-actions', function (ActionRegistrar $actions): void {
+                        $actions
+                            ->post('register');
+                    });
+            });
+    });
 
 Route::delete('auth', LogoutController::class)->name('logout');
 
