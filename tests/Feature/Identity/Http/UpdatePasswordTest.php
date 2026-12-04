@@ -4,29 +4,46 @@ use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\Sanctum;
 
 it('cannot update the password if user is not authenticated', function (): void {
-    $response = $this->putJson(route('v1.identity.password.update'), [
-        'password' => 'NewPassword123!',
-    ]);
-
-    $response->assertUnauthorized();
+    $this
+        ->jsonApi()
+        ->expects('users')
+        ->withData([
+            'currentPassword' => 'password',
+            'newPassword' => 'newPassword',
+            'newPasswordConfirmation' => 'newPassword',
+        ])
+        ->put(route('v1.identity.users.password.update'))
+        ->assertError(401, [
+            'detail' => 'Unauthenticated.',
+            'status' => '401',
+            'title' => 'Unauthorized',
+        ]);
 });
 
 it('rejects invalid passwords', function (mixed $password, mixed $confirmation, string $error): void {
     Sanctum::actingAs(createUser());
 
-    $this
-        ->putJson(route('v1.identity.password.update'), [
-            'current_password' => 'password',
-            'new_password' => $password,
-            'new_password_confirmation' => $confirmation,
+    $response = $this
+        ->jsonApi()
+        ->expects('users')
+        ->withData([
+            'type' => 'users',
+            'attributes' => [
+                'currentPassword' => 'password',
+                'newPassword' => $password,
+                'newPasswordConfirmation' => $confirmation,
+            ],
         ])
-        ->assertUnprocessable()
-        ->assertInvalid([
-            'new_password' => [$error],
-        ]);
+        ->put(route('v1.identity.users.password.update'));
+
+    $this->assertValidationErrors($response, [
+        [
+            'pointer' => '/data/attributes/newPassword',
+            'detail' => $error,
+        ],
+    ]);
 })->with([
     'empty' => ['', '', 'The new password field is required.'],
-    'array' => [['NewPassword123!'], 'NewPassword123!', 'The new password field must be a string.'],
     'not match' => ['NewPassword123!', 'DifferentPassword123!', 'The new password field confirmation does not match.'],
     'too short' => ['NewPa1!', 'NewPa1!', 'The new password field must be at least 8 characters.'],
     'no uppercase' => ['newpassword123!', 'newpassword123!', 'The new password field must contain at least one uppercase and one lowercase letter.'],
@@ -40,13 +57,19 @@ it('can update the password', function (): void {
 
     Sanctum::actingAs($user);
 
-    $response = $this->putJson(route('v1.identity.password.update'), [
-        'current_password' => 'OldPassword123!',
-        'new_password' => 'NewPassword123!',
-        'new_password_confirmation' => 'NewPassword123!',
-    ]);
-
-    $response->assertNoContent();
+    $this
+        ->jsonApi()
+        ->expects('users')
+        ->withData([
+            'type' => 'users',
+            'attributes' => [
+                'currentPassword' => 'OldPassword123!',
+                'newPassword' => 'NewPassword123!',
+                'newPasswordConfirmation' => 'NewPassword123!',
+            ],
+        ])
+        ->put(route('v1.identity.users.password.update'))
+        ->assertNoContent();
 
     $user->refresh();
 

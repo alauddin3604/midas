@@ -32,6 +32,9 @@ class UserSchema extends Schema
             Str::make('email'),
             Str::make('role'),
             Str::make('password')->hidden(),
+            Str::make('currentPassword')->hidden(),
+            Str::make('newPassword')->hidden(),
+            Str::make('newPasswordConfirmation')->hidden(),
             DateTime::make('updatedAt')->sortable()->readOnly(),
         ];
     }

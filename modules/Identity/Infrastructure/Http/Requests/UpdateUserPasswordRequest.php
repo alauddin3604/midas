@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Modules\Identity\Infrastructure\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password as RulesPassword;
+use LaravelJsonApi\Laravel\Http\Requests\ResourceRequest;
 use Modules\Identity\Application\Actions\UpdateUserPassword\UpdateUserPasswordPayload;
 use Modules\Identity\Domain\ValueObjects\Password;
 
-final class UpdateUserPasswordRequest extends FormRequest
+final class UpdateUserPasswordRequest extends ResourceRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -20,15 +21,15 @@ final class UpdateUserPasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'current_password' => [
+            'currentPassword' => [
                 'required',
                 'string',
                 'current_password:sanctum',
             ],
-            'new_password' => [
+            'newPassword' => [
                 'required',
                 'string',
-                'confirmed',
+                'confirmed:newPasswordConfirmation',
                 RulesPassword::min(8)
                     ->mixedCase()
                     ->letters(),
@@ -39,7 +40,7 @@ final class UpdateUserPasswordRequest extends FormRequest
     public function toPayload(): UpdateUserPasswordPayload
     {
         return new UpdateUserPasswordPayload(
-            password: Password::fromString($this->safe()->input('new_password')),
+            password: Password::fromString($this->safe()->input('newPassword')),
         );
     }
 }
