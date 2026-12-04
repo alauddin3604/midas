@@ -31,10 +31,7 @@ function createUser(array $attributes = []): User
 
 function createAdmin(array $attributes = []): User
 {
-    return createUser([
-        ...$attributes,
-        'role' => Role::Admin,
-    ]);
+    return UserFactory::new()->admin()->create($attributes);
 }
 
 function actingAsAdmin(): User
