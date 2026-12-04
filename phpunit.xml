@@ -17,7 +17,7 @@
     </testsuites>
     <source>
         <include>
-            <directory>src</directory>
+            <directory>modules</directory>
         </include>
     </source>
     <php>
