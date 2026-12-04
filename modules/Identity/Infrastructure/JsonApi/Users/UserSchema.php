@@ -42,7 +42,7 @@ class UserSchema extends Schema
     public function filters(): array
     {
         return [
-            WhereIdIn::make($this),
+            WhereIdIn::make($this)->delimiter(','),
             Scope::make('name'),
             Scope::make('search'),
         ];
