@@ -4,13 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Identity\Infrastructure\Http\Controllers;
 
-use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use LaravelJsonApi\Core\Responses\DataResponse;
 use Modules\Identity\Application\Actions\AuthenticateUser\AuthenticateUserAction;
 use Modules\Identity\Domain\Exceptions\InvalidCredentials;
-use Modules\Identity\Domain\Models\User;
 use Modules\Identity\Infrastructure\Http\Requests\AuthenticateUserRequest;
 use Modules\Identity\Infrastructure\JsonApi\Sessions\AuthSession;
 use Modules\Shared\Infrastructure\Http\Controllers\Controller;
@@ -42,7 +40,7 @@ final class SessionController extends Controller
             ->toResponse($request);
     }
 
-    public function destroy(Request $request, #[CurrentUser] User $user): Response
+    public function destroy(Request $request): Response
     {
         $this->auth->guard('web')->logout();
 

@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Route;
 use LaravelJsonApi\Laravel\Facades\JsonApiRoute;
 use LaravelJsonApi\Laravel\Routing\ActionRegistrar;
 use LaravelJsonApi\Laravel\Routing\ResourceRegistrar;
-use Modules\Identity\Infrastructure\Http\Controllers\LogoutController;
 use Modules\Identity\Infrastructure\Http\Controllers\RegisterUserController;
 use Modules\Identity\Infrastructure\Http\Controllers\SessionController;
 use Modules\Identity\Infrastructure\Http\Controllers\UserController;
@@ -37,7 +36,7 @@ Route::middleware([
             });
     });
 
-Route::delete('auth', LogoutController::class)->name('logout');
+Route::delete('sessions', [SessionController::class, 'destroy'])->name('sessions.destroy');
 
 JsonApiRoute::server('v1')
     ->name('')
