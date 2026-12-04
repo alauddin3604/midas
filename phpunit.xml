@@ -19,6 +19,9 @@
         <include>
             <directory>modules</directory>
         </include>
+        <exclude>
+            <directory>modules/*/Infrastructure/Database/Migrations</directory>
+        </exclude>
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
