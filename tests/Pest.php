@@ -31,7 +31,7 @@ function createUser(array $attributes = []): User
 
 function createAdmin(array $attributes = []): User
 {
-    return UserFactory::new()->create([
+    return createUser([
         ...$attributes,
         'role' => Role::Admin,
     ]);
@@ -39,9 +39,7 @@ function createAdmin(array $attributes = []): User
 
 function actingAsAdmin(): User
 {
-    $user = createUser([
-        'role' => Role::Admin,
-    ]);
+    $user = createAdmin();
 
     Sanctum::actingAs($user);
 

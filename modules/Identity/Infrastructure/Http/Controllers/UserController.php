@@ -7,6 +7,7 @@ namespace Modules\Identity\Infrastructure\Http\Controllers;
 use Illuminate\Container\Attributes\CurrentUser;
 use LaravelJsonApi\Core\Responses\DataResponse;
 use LaravelJsonApi\Laravel\Http\Controllers\Actions\FetchMany;
+use Modules\Identity\Application\Actions\DeleteUser\DeleteUserAction;
 use Modules\Identity\Application\Actions\RegisterUser\RegisterUserAction;
 use Modules\Identity\Application\Actions\UpdateUser\UpdateUserAction;
 use Modules\Identity\Domain\Models\User;
@@ -34,6 +35,13 @@ final class UserController extends Controller
         User $user,
     ): Response {
         $action->execute($actor, $user, $request->toPayload());
+
+        return $this->response->noContent();
+    }
+
+    public function destroy(#[CurrentUser] User $actor, DeleteUserAction $action, User $user): Response
+    {
+        $action->execute($actor, $user);
 
         return $this->response->noContent();
     }

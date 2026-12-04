@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use LaravelJsonApi\Laravel\Facades\JsonApiRoute;
 use LaravelJsonApi\Laravel\Routing\ResourceRegistrar;
-use Modules\Identity\Infrastructure\Http\Controllers\DeleteUserController;
 use Modules\Identity\Infrastructure\Http\Controllers\LogoutController;
 use Modules\Identity\Infrastructure\Http\Controllers\RegisterUserController;
 use Modules\Identity\Infrastructure\Http\Controllers\SessionController;
@@ -36,16 +35,5 @@ JsonApiRoute::server('v1')
     ->resources(function (ResourceRegistrar $server): void {
         $server
             ->resource('users', UserController::class)
-            ->only('index', 'store', 'update');
-    });
-
-Route::prefix('users')
-    ->name('users.')
-    ->group(function (): void {
-
-        // Route::put('{user}', UpdateUserController::class)
-        //     ->name('update');
-
-        Route::delete('{user}', DeleteUserController::class)
-            ->name('destroy');
+            ->only('index', 'store', 'update', 'destroy');
     });
