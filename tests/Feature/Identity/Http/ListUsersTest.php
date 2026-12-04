@@ -50,7 +50,7 @@ it('can list users without pagination', function (): void {
                     'role' => $user->role->label(),
                     'emailVerified' => $user->email_verified_at !== null,
                 ],
-            ]
+            ],
         ]);
 });
 

@@ -66,6 +66,6 @@ it('rejects an email that is already registered', function (): void {
         [
             'pointer' => '/data/attributes/email',
             'detail' => 'The email has already been taken.',
-        ]
+        ],
     ]);
 });
