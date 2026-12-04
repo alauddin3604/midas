@@ -26,4 +26,19 @@ final class UserQueryBuilder extends Builder
             ),
         );
     }
+
+    /**
+     * Filter by name.
+     */
+    public function name(string $name): static
+    {
+        return $this->when(
+            $name !== '',
+            fn (Builder $query): Builder => $query->where(
+                'name',
+                'like',
+                "%{$name}%",
+            ),
+        );
+    }
 }

@@ -8,6 +8,7 @@ use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
 use LaravelJsonApi\Eloquent\Fields\ID;
 use LaravelJsonApi\Eloquent\Fields\Str;
+use LaravelJsonApi\Eloquent\Filters\Scope;
 use LaravelJsonApi\Eloquent\Filters\WhereIdIn;
 use LaravelJsonApi\Eloquent\Pagination\PagePagination;
 use LaravelJsonApi\Eloquent\Schema;
@@ -27,9 +28,10 @@ class UserSchema extends Schema
     {
         return [
             ID::make()->uuid(),
-            Str::make('name'),
+            Str::make('name')->sortable(),
             Str::make('email'),
             Str::make('role'),
+            Str::make('password')->hidden(),
             DateTime::make('updatedAt')->sortable()->readOnly(),
         ];
     }
@@ -41,6 +43,8 @@ class UserSchema extends Schema
     {
         return [
             WhereIdIn::make($this),
+            Scope::make('name'),
+            Scope::make('search'),
         ];
     }
 

@@ -2,28 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Modules\Identity\Infrastructure\Http\Resources;
+namespace Modules\Identity\Infrastructure\JsonApi\Users;
 
-use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
+use LaravelJsonApi\Core\Resources\JsonApiResource;
 use Modules\Identity\Domain\Models\User;
+use Override;
 
 /**
  * @mixin User
  */
-final class UserResource extends JsonResource
+final class UserResource extends JsonApiResource
 {
     /**
      * @return array<string, mixed>
      */
-    public function toArray(Request $request): array
+    #[Override]
+    public function attributes($request): iterable
     {
         return [
             'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
             'role' => $this->role->label(),
-            'email_verified' => $this->email_verified_at !== null,
+            'emailVerified' => $this->email_verified_at !== null,
         ];
     }
 }

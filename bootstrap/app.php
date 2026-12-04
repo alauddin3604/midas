@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Illuminate\Contracts\Support\Responsable;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,6 +14,8 @@ use Illuminate\Validation\ValidationException;
 use LaravelJsonApi\Core\Exceptions\JsonApiException;
 use LaravelJsonApi\Exceptions\ExceptionParser;
 use Modules\Identity\Infrastructure\Console\DeleteUserCommand;
+use Modules\Identity\Infrastructure\Http\IdentityExceptions;
+use Modules\Shared\Infrastructure\Http\Utils\JsonApiErrorResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -42,6 +46,20 @@ return Application::configure(basePath: dirname(__DIR__))
             DomainException::class,
             JsonApiException::class,
         ]);
+
+        IdentityExceptions::register($exceptions);
+
+        $exceptions->render(function (NotFoundHttpException $e, Request $request): ?Responsable {
+            if (! str_contains((string) $request->header('Accept'), 'application/vnd.api+json')) {
+                return null;
+            }
+
+            $detail = $e->getPrevious() instanceof ModelNotFoundException
+                ? 'The requested resource does not exist.'
+                : 'The specified URL or resource does not exist.';
+
+            return JsonApiErrorResponse::make(404, 'Not Found', $detail);
+        });
 
         $exceptions->render(ExceptionParser::renderer());
 
