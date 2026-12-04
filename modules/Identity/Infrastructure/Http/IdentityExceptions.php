@@ -14,11 +14,7 @@ final class IdentityExceptions
 {
     public static function register(Exceptions $exceptions): void
     {
-        $exceptions->render(function (CannotModifyOwnAccount $e, Request $request): ?Responsable {
-            if (! JsonApiErrorResponse::wants($request)) {
-                return null;
-            }
-
+        $exceptions->render(function (CannotModifyOwnAccount $e, Request $request): Responsable {
             return JsonApiErrorResponse::make(
                 statusCode: 409,
                 title: 'Conflict',
