@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Laravel\Sanctum\Sanctum;
 use Modules\Identity\Domain\Enums\Role;
 use Modules\Identity\Domain\Events\UserRegistered;
 use Modules\Identity\Domain\Models\User;
+use Modules\Identity\Infrastructure\Notifications\WelcomeAboard;
 
 it('cannot create a user if unauthenticated', function (): void {
     $this
@@ -180,4 +182,39 @@ it('can create a user', function (): void {
     expect(Hash::check('Password#123', User::where('email', 'john@example.com')->value('password')))->toBeTrue();
 
     Event::assertDispatched(UserRegistered::class);
+});
+
+it('notifies the created user', function (): void {
+    Notification::fake();
+
+    actingAsAdmin();
+
+    $response = $this
+        ->jsonApi()
+        ->expects('users')
+        ->withData([
+            'type' => 'users',
+            'attributes' => [
+                'name' => 'John Doe',
+                'email' => 'john@example.com',
+                'password' => 'Password#123',
+                'role' => 'member',
+            ],
+        ])
+        ->post(route('v1.identity.users.store'))
+        ->assertCreatedWithServerId(
+            config('app.url').'/v1/users',
+            [
+                'type' => 'users',
+                'attributes' => [
+                    'name' => 'John Doe',
+                    'email' => 'john@example.com',
+                    'role' => 'Member',
+                ],
+            ],
+        );
+
+    $user = User::query()->findOrFail($response->getId());
+
+    Notification::assertSentTo($user, WelcomeAboard::class);
 });
