@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Modules\Identity\Domain\Enums\Role;
 use Modules\Identity\Domain\Models\User;
+use Modules\Identity\Infrastructure\Database\Factories\UserFactory;
 
 it('registers a member', function (): void {
     $this
@@ -47,7 +48,7 @@ it('ignores a role sent by the client', function (): void {
 });
 
 it('rejects an email that is already registered', function (): void {
-    User::factory()->create(['email' => 'jane@example.com']);
+    UserFactory::new()->create(['email' => 'jane@example.com']);
 
     $response = $this
         ->jsonApi()

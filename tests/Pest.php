@@ -3,7 +3,6 @@
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
 use Laravel\Sanctum\Sanctum;
-use Modules\Identity\Domain\Enums\Role;
 use Modules\Identity\Domain\Models\User;
 use Modules\Identity\Infrastructure\Database\Factories\UserFactory;
 use Tests\TestCase;
@@ -26,12 +25,12 @@ pest()
 
 function createUser(array $attributes = []): User
 {
-    return UserFactory::new()->create($attributes);
+    return UserFactory::new()->createOne($attributes);
 }
 
 function createAdmin(array $attributes = []): User
 {
-    return UserFactory::new()->admin()->create($attributes);
+    return UserFactory::new()->admin()->createOne($attributes);
 }
 
 function actingAsAdmin(): User

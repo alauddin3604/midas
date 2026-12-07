@@ -1,9 +1,9 @@
 <?php
 
-use Modules\Identity\Domain\Models\User;
+use Modules\Identity\Infrastructure\Database\Factories\UserFactory;
 
 it('logs out a web user', function (): void {
-    $user = User::factory()->createOne();
+    $user = UserFactory::new()->createOne();
 
     expect($user->tokens)->toBeEmpty('No token created');
 

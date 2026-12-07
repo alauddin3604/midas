@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Laravel\Sanctum\Sanctum;
 use Modules\Identity\Domain\Enums\Role;
-use Modules\Identity\Domain\Models\User;
+use Modules\Identity\Infrastructure\Database\Factories\UserFactory;
 
 it('cannot list users if unauthenticated', function (): void {
     $this->jsonApi()
@@ -18,7 +18,7 @@ it('cannot list users if unauthenticated', function (): void {
 });
 
 it('cannot list users if unauthorized', function (): void {
-    Sanctum::actingAs(User::factory()->create());
+    Sanctum::actingAs(UserFactory::new()->create());
 
     $this
         ->jsonApi()
@@ -30,7 +30,7 @@ it('cannot list users if unauthorized', function (): void {
 });
 
 it('can list users without pagination', function (): void {
-    $user = User::factory()->create([
+    $user = UserFactory::new()->create([
         'role' => Role::Admin,
     ]);
 
@@ -56,8 +56,8 @@ it('can list users without pagination', function (): void {
 
 it('can list users sorted by name', function (): void {
     $admin = actingAsAdmin();
-    $alice = User::factory()->create(['name' => 'Alice']);
-    $bob = User::factory()->create(['name' => 'Bob']);
+    $alice = UserFactory::new()->create(['name' => 'Alice']);
+    $bob = UserFactory::new()->create(['name' => 'Bob']);
 
     $this->jsonApi()
         ->expects('users')
@@ -68,8 +68,8 @@ it('can list users sorted by name', function (): void {
 
 it('can list users sorted by name descending', function (): void {
     $admin = actingAsAdmin();
-    $alice = User::factory()->create(['name' => 'Alice']);
-    $bob = User::factory()->create(['name' => 'Bob']);
+    $alice = UserFactory::new()->create(['name' => 'Alice']);
+    $bob = UserFactory::new()->create(['name' => 'Bob']);
 
     $this->jsonApi()
         ->expects('users')
@@ -80,8 +80,8 @@ it('can list users sorted by name descending', function (): void {
 
 it('can filter users by name', function (): void {
     actingAsAdmin();
-    $alice = User::factory()->create(['name' => 'Alice']);
-    User::factory()->create(['name' => 'Bob']);
+    $alice = UserFactory::new()->create(['name' => 'Alice']);
+    UserFactory::new()->create(['name' => 'Bob']);
 
     $this->jsonApi()
         ->expects('users')
@@ -92,8 +92,8 @@ it('can filter users by name', function (): void {
 
 it('can search users', function (): void {
     actingAsAdmin();
-    $alice = User::factory()->create(['name' => 'Alice Wonder', 'email' => 'alice@example.com']);
-    User::factory()->create(['name' => 'Bob Builder', 'email' => 'bob@example.com']);
+    $alice = UserFactory::new()->create(['name' => 'Alice Wonder', 'email' => 'alice@example.com']);
+    UserFactory::new()->create(['name' => 'Bob Builder', 'email' => 'bob@example.com']);
 
     $this->jsonApi()
         ->expects('users')
@@ -114,9 +114,9 @@ it('returns an empty list when nothing matches', function (): void {
 
 it('can filter users by ids', function (): void {
     actingAsAdmin();
-    $alice = User::factory()->create(['name' => 'Alice']);
-    $bob = User::factory()->create(['name' => 'Bob']);
-    User::factory()->create(['name' => 'Carol']);
+    $alice = UserFactory::new()->create(['name' => 'Alice']);
+    $bob = UserFactory::new()->create(['name' => 'Bob']);
+    UserFactory::new()->create(['name' => 'Carol']);
 
     $this->jsonApi()
         ->expects('users')
@@ -136,11 +136,11 @@ it('never exposes the password', function (): void {
 });
 
 it('can list users with pagination', function (): void {
-    $user = User::factory()->create([
+    $user = UserFactory::new()->create([
         'role' => Role::Admin,
     ]);
 
-    $users = User::factory()->count(10)->createMany();
+    $users = UserFactory::new()->count(10)->createMany();
 
     Sanctum::actingAs($user);
 
